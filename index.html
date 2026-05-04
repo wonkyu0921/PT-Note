@@ -85,6 +85,7 @@ body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;back
 .member-chip{flex-shrink:0;display:flex;align-items:center;gap:7px;padding:7px 12px;background:var(--surface);border:.5px solid var(--border);border-radius:99px;cursor:pointer;transition:all .15s}
 .member-chip.active{background:var(--brand-light);border-color:var(--brand)}
 .member-chip-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.avatar{border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
 .member-chip-name{font-size:13px;font-weight:500;color:var(--text)}
 .member-chip.active .member-chip-name{color:var(--brand)}
 .add-chip{flex-shrink:0;padding:7px 14px;background:var(--surface2);border:.5px dashed var(--border2);border-radius:99px;cursor:pointer;font-size:13px;color:var(--text3)}
@@ -124,11 +125,27 @@ body{font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;back
 input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:99px;background:var(--surface3);outline:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;cursor:pointer}
 .range-carb::-webkit-slider-thumb{background:var(--amber)}
+#adj-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--brand);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#adj-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--brand);cursor:pointer;border:none;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .range-prot::-webkit-slider-thumb{background:var(--brand)}
 .range-fat::-webkit-slider-thumb{background:var(--red)}
+.range-carb::-webkit-slider-thumb{background:var(--amber)}
+.range-prot::-webkit-slider-thumb{background:var(--brand)}
 .macro-mode-tabs{display:flex;gap:5px;margin-bottom:12px}
 .macro-mode-tab{flex:1;padding:8px 4px;border-radius:9px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:11px;font-weight:500;cursor:pointer;text-align:center;font-family:inherit;line-height:1.4}
 .macro-mode-tab.active{background:var(--brand-light);border-color:var(--brand);color:var(--brand)}
+.macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.macro-box{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
+.macro-name{font-size:10px;color:var(--text3);margin-bottom:4px}
+.macro-val{font-size:16px;font-weight:700}
+.macro-box.carb .macro-val{color:var(--amber)}
+.macro-box.prot .macro-val{color:var(--brand)}
+.macro-box.fat .macro-val{color:var(--red)}
+.macro-pct{font-size:9px;color:var(--text3);margin-top:2px}
+.result-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.rc{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
+.rc-label{font-size:10px;color:var(--brand);margin-bottom:3px;font-weight:500}
+.rc-val{font-size:13px;font-weight:700;color:var(--brand)}
 .macro-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .macro-box{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
 .macro-name{font-size:10px;color:var(--text3);margin-bottom:4px}
@@ -291,6 +308,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .prog-ring-val.green{color:var(--brand)}
 .prog-ring-val.amber{color:var(--amber)}
 .prog-ring-val.red{color:var(--red)}
+/* ── 로그인 화면 ── */
+#login-screen{position:fixed;inset:0;background:#0d1117;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px}
+.login-logo{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--brand),#1a7a3a);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 32px rgba(46,160,67,.3)}
+.login-title{font-size:26px;font-weight:800;color:#fff;margin-bottom:6px;letter-spacing:-.5px}
+.login-sub{font-size:13px;color:var(--text3);margin-bottom:48px;text-align:center;line-height:1.6}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;padding:14px 20px;border-radius:14px;background:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;color:#1f1f1f;font-family:inherit;box-shadow:0 2px 12px rgba(0,0,0,.2);transition:transform .1s,box-shadow .1s;margin-bottom:16px}
+.google-btn:active{transform:scale(.97)}
+.login-divider{display:flex;align-items:center;gap:12px;width:100%;max-width:320px;margin-bottom:16px}
+.login-divider::before,.login-divider::after{content:'';flex:1;height:.5px;background:var(--border2)}
+.login-divider span{font-size:11px;color:var(--text3)}
+.guest-btn{width:100%;max-width:320px;padding:13px;border-radius:14px;background:transparent;border:1px solid var(--border2);color:var(--text3);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
+.guest-btn:hover{border-color:var(--brand);color:var(--brand)}
+.login-notice{margin-top:32px;font-size:11px;color:var(--text3);text-align:center;line-height:1.8;max-width:280px}
+.login-user-info{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;width:100%;max-width:320px;margin-bottom:24px}
 </style>
 </head>
 <body onclick="void(0)">
@@ -304,7 +335,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
     <div style="display:flex;gap:5px;align-items:center">
       <button style="padding:5px 8px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:11px;cursor:pointer;font-family:inherit" onclick="openPinSettings()">🔑</button>
       <button style="padding:5px 8px;border-radius:8px;border:.5px solid var(--blue,#378ADD);background:rgba(55,138,221,.12);color:#378ADD;font-size:11px;cursor:pointer;font-family:inherit" onclick="goMemberMode()">👤 회원</button>
-      <button class="btn btn-secondary" style="padding:5px 10px;font-size:11px" onclick="addMemberM()">+ 추가</button>
+      <button style="padding:5px 8px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:11px;cursor:pointer;font-family:inherit" onclick="exitTrainerMode()">나가기</button>
+      <button style="padding:5px 8px;border-radius:8px;border:.5px solid var(--red);background:rgba(218,54,51,.08);color:var(--red);font-size:11px;cursor:pointer;font-family:inherit" onclick="logout()">로그아웃</button>
     </div>
   </div>
 
@@ -389,70 +421,130 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
       </div>
       <div id="food-cal" style="display:none">
       <div class="card">
-        <div class="card-title">칼로리 계산</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
-          <div>
-            <div style="font-size:10px;color:var(--text3);margin-bottom:4px">기초대사량 (kcal)</div>
-            <input class="form-input" type="number" id="i-bmr" value="1565" style="padding:8px 10px;font-size:14px;width:100%">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <div class="card-title" style="margin-bottom:0">칼로리 계산</div>
+          <div style="font-size:9px;color:var(--brand);font-weight:600">🔄 인바디 자동반영</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+          <div style="background:var(--surface2);border-radius:10px;padding:10px 12px">
+            <div style="font-size:9px;color:var(--text3);margin-bottom:4px">기초대사량</div>
+            <div><span id="i-bmr-display" style="font-size:18px;font-weight:700;color:var(--text)">1565</span><span style="font-size:10px;color:var(--text3);margin-left:2px">kcal</span></div>
           </div>
-          <div>
-            <div style="font-size:10px;color:var(--text3);margin-bottom:4px">체중 (kg)</div>
-            <input class="form-input" type="number" id="i-wt" step="0.1" style="padding:8px 10px;font-size:14px;width:100%">
+          <div style="background:var(--surface2);border-radius:10px;padding:10px 12px">
+            <div style="font-size:9px;color:var(--text3);margin-bottom:4px">체중</div>
+            <div><span id="i-wt-display" style="font-size:18px;font-weight:700;color:var(--text)">73.2</span><span style="font-size:10px;color:var(--text3);margin-left:2px">kg</span></div>
           </div>
         </div>
+        <input type="hidden" id="i-bmr" value="1565">
+        <input type="hidden" id="i-wt" value="73.2">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
           <div>
             <div style="font-size:10px;color:var(--text3);margin-bottom:4px">목표 체중 (kg)</div>
-            <input class="form-input" type="number" id="i-tgt" step="0.1" style="padding:8px 10px;font-size:14px;width:100%">
+            <input class="form-input" type="number" id="i-tgt" value="65" step="0.1" style="padding:8px 10px;font-size:14px;width:100%">
           </div>
           <div>
-            <div style="font-size:10px;color:var(--text3);margin-bottom:4px">활동량</div>
-            <select class="form-input" id="i-act" style="padding:8px 10px;font-size:13px;width:100%">
-              <option value="1.2">거의 없음</option>
-              <option value="1.375" selected>가벼운 운동</option>
-              <option value="1.55">보통 운동</option>
-              <option value="1.725">격한 운동</option>
-              <option value="1.9">매우 격한</option>
+            <div style="font-size:10px;color:var(--text3);margin-bottom:4px">목표</div>
+            <select class="form-input" id="i-goal" style="padding:8px 6px;font-size:13px;width:100%">
+              <option value="diet">다이어트</option>
+              <option value="maintain">유지</option>
+              <option value="bulk">벌크업</option>
             </select>
           </div>
         </div>
         <div style="margin-bottom:10px">
-          <div style="font-size:10px;color:var(--text3);margin-bottom:4px">목표</div>
-          <select class="form-input" id="i-goal" style="padding:8px 10px;font-size:13px;width:100%">
-            <option value="diet">다이어트</option>
-            <option value="maintain">유지</option>
-            <option value="bulk">벌크업</option>
-          </select>
+          <div style="font-size:10px;color:var(--text3);margin-bottom:6px">활동계수</div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px" id="act-btns">
+            <button class="act-btn" data-val="1.2" onclick="setAct(1.2,this)" style="padding:6px 2px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:9px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3">무직<br>1.2</button>
+            <button class="act-btn" data-val="1.375" onclick="setAct(1.375,this)" style="padding:6px 2px;border-radius:8px;border:.5px solid var(--brand);background:var(--brand-light);color:var(--brand);font-size:9px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3;font-weight:700">주1~2<br>1.375</button>
+            <button class="act-btn" data-val="1.55" onclick="setAct(1.55,this)" style="padding:6px 2px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:9px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3">주3~5<br>1.55</button>
+            <button class="act-btn" data-val="1.725" onclick="setAct(1.725,this)" style="padding:6px 2px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:9px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3">주6~7<br>1.725</button>
+            <button class="act-btn" data-val="1.9" onclick="setAct(1.9,this)" style="padding:6px 2px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);font-size:9px;cursor:pointer;text-align:center;font-family:inherit;line-height:1.3">선수<br>1.9</button>
+          </div>
+          <input type="hidden" id="i-act" value="1.375">
         </div>
-        <button onclick="doCalc()" style="width:100%;padding:11px;border-radius:10px;background:var(--brand);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">계산하기</button>
-        <div id="calorie-result" style="margin-top:12px">
-          <div id="cal-result" style="display:none">
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
-              <div class="stat-box" style="text-align:center;padding:10px 4px">
-                <div style="font-size:10px;color:var(--text3);margin-bottom:3px">유지 칼로리</div>
-                <div style="font-size:15px;font-weight:700" id="r-maint">—</div>
-              </div>
-              <div class="stat-box" style="text-align:center;padding:10px 4px;background:rgba(46,160,67,.08)">
-                <div style="font-size:10px;color:var(--text3);margin-bottom:3px">목표 칼로리</div>
-                <div style="font-size:15px;font-weight:700;color:var(--brand)" id="r-intake">—</div>
-              </div>
-              <div class="stat-box" style="text-align:center;padding:10px 4px">
-                <div style="font-size:10px;color:var(--text3);margin-bottom:3px">예상 기간</div>
-                <div style="font-size:15px;font-weight:700" id="r-weeks">—</div>
-              </div>
+        <button class="btn btn-primary btn-full" onclick="doCalc()" style="padding:11px">계산하기</button>
+        <div id="cal-result" style="display:none">
+          <div class="result-cards" style="margin-top:10px">
+            <div class="rc"><div class="rc-label">유지 칼로리</div><div class="rc-val" id="r-maint">—</div></div>
+            <div class="rc"><div class="rc-label">권장 섭취</div><div class="rc-val" id="r-intake">—</div><div style="font-size:10px;color:var(--red);font-weight:600;margin-top:2px" id="r-deficit"></div></div>
+            <div class="rc"><div class="rc-label">예상 기간</div><div class="rc-val" id="r-weeks">—</div></div>
+          </div>
+          <div style="margin-top:14px;background:var(--surface2);border-radius:12px;padding:12px 14px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <span style="font-size:12px;font-weight:600;color:var(--text)" id="adj-label">차감률</span>
+              <span style="font-size:13px;font-weight:700;color:var(--brand)" id="adj-val">20%</span>
             </div>
+            <input type="range" id="adj-slider" min="5" max="30" step="1" value="20"
+              oninput="onAdjSlider()"
+              style="width:100%;accent-color:var(--brand);height:4px;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,var(--brand) 0%,var(--brand) 50%,var(--border2) 50%,var(--border2) 100%);border-radius:2px;outline:none;cursor:pointer">
+            <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:5px">
+              <span id="adj-min-label">5%</span><span id="adj-max-label">30%</span>
+            </div>
+          </div>
+        </div>
+        <button id="cal-save-btn" onclick="" style="display:none;width:100%;margin-top:12px;padding:11px;border-radius:10px;background:var(--brand);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">💾 반영하기</button>
+      </div>
+      <div class="card">
+        <div class="card-title">매크로 비율 설정</div>
+        <div class="macro-mode-tabs">
+          <button class="macro-mode-tab active" id="mmt-fixed" onclick="setMacroMode('fixed',this)">고정 비율<br><span style="font-size:9px;font-weight:400">50/30/20</span></button>
+          <button class="macro-mode-tab" id="mmt-prot" onclick="setMacroMode('prot',this)">단백질 우선<br><span style="font-size:9px;font-weight:400">체중×배수</span></button>
+          <button class="macro-mode-tab" id="mmt-custom" onclick="setMacroMode('custom',this)">직접 설정<br><span style="font-size:9px;font-weight:400">슬라이더</span></button>
+        </div>
+        <div id="mm-fixed">
+          <div class="macro-row">
+            <div class="macro-box carb"><div class="macro-name">탄수화물</div><div class="macro-val" id="mf-c">—</div><div class="macro-pct">50%</div></div>
+            <div class="macro-box prot"><div class="macro-name">단백질</div><div class="macro-val" id="mf-p">—</div><div class="macro-pct">30%</div></div>
+            <div class="macro-box fat"><div class="macro-name">지방</div><div class="macro-val" id="mf-f">—</div><div class="macro-pct">20%</div></div>
+          </div>
+        </div>
+        <div id="mm-prot" style="display:none">
+          <div class="form-group">
+            <label class="form-label">단백질 배율 (체중 × 배수)</label>
+            <div style="display:flex;align-items:center;gap:10px">
+              <input type="range" class="range-prot" min="0.8" max="3.0" step="0.1" value="2.0" id="pm-slider" oninput="updateProtMode()" style="flex:1">
+              <span style="font-size:14px;font-weight:700;color:var(--brand);min-width:32px" id="pm-val">×2.0</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">탄수화물 비율</label>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-secondary" id="cpb-40" style="flex:1;padding:7px;font-size:12px" onclick="setCarbPct(40,this)">40%</button>
+              <button class="btn btn-primary" id="cpb-50" style="flex:1;padding:7px;font-size:12px" onclick="setCarbPct(50,this)">50%</button>
+              <button class="btn btn-secondary" id="cpb-60" style="flex:1;padding:7px;font-size:12px" onclick="setCarbPct(60,this)">60%</button>
+            </div>
+          </div>
+          <div class="macro-row">
+            <div class="macro-box carb"><div class="macro-name">탄수화물</div><div class="macro-val" id="mp-c">—</div><div class="macro-pct" id="mp-cp">—</div></div>
+            <div class="macro-box prot"><div class="macro-name">단백질</div><div class="macro-val" id="mp-p">—</div><div class="macro-pct" id="mp-pp">—</div></div>
+            <div class="macro-box fat"><div class="macro-name">지방</div><div class="macro-val" id="mp-f">—</div><div class="macro-pct" id="mp-fp">—</div></div>
+          </div>
+        </div>
+        <div id="mm-custom" style="display:none">
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:500;color:var(--amber)">탄수화물</span><span style="font-size:13px;font-weight:700;color:var(--amber)" id="sc-c-val">50%</span></div>
+            <input type="range" class="range-carb" min="30" max="65" step="5" value="50" id="sc-c" oninput="updateCustom()" style="width:100%">
+          </div>
+          <div style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:12px;font-weight:500;color:var(--brand)">단백질</span><span style="font-size:13px;font-weight:700;color:var(--brand)" id="sc-p-val">30%</span></div>
+            <input type="range" class="range-prot" min="15" max="45" step="5" value="30" id="sc-p" oninput="updateCustom()" style="width:100%">
+          </div>
+          <div style="background:var(--surface2);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:12px;color:var(--text3)">지방 (자동): <span id="sc-f-val" style="font-weight:700;color:var(--red)">20%</span></div>
+          <div class="macro-row">
+            <div class="macro-box carb"><div class="macro-name">탄수화물</div><div class="macro-val" id="mc-c">—</div><div class="macro-pct" id="mc-cp">—</div></div>
+            <div class="macro-box prot"><div class="macro-name">단백질</div><div class="macro-val" id="mc-p">—</div><div class="macro-pct" id="mc-pp">—</div></div>
+            <div class="macro-box fat"><div class="macro-name">지방</div><div class="macro-val" id="mc-f">—</div><div class="macro-pct" id="mc-fp">—</div></div>
           </div>
         </div>
       </div>
     </div>
-    <div id="food-ai">
+        <div id="food-ai">
         <div class="card">
           <div class="card-title">AI 식단 설정</div>
           <!-- 칼로리탭에서 설정한 값 표시 (읽기 전용) -->
           <div style="background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:10px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <div style="margin-bottom:8px">
               <span style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em">칼로리 탭에서 설정된 값</span>
-              <button onclick="switchTab('calorie',document.querySelectorAll('.nav-item')[3])" style="font-size:10px;color:var(--brand);background:none;border:none;cursor:pointer;font-family:inherit;padding:0">수정 →</button>
             </div>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px">
               <div style="background:var(--surface3);border-radius:8px;padding:8px;text-align:center">
@@ -515,6 +607,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
             <div style="font-size:10px;color:var(--text3);margin-bottom:4px">기타 메모</div>
             <textarea class="form-input" id="ai-special" rows="2" placeholder="예: 퇴근 후 22시 이후 식사, 단백질 보충제 복용 중..." style="width:100%;padding:8px 10px;font-size:12px;resize:none;line-height:1.5"></textarea>
           </div>
+        <div id="ai-diet-usage-badge" style="font-size:11px;color:var(--text3);text-align:right;margin-bottom:6px">로딩중...</div>
           <button class="btn btn-primary btn-full" onclick="genAIDiet()" style="padding:11px">🤖 AI 식단 생성</button>
         <div id="ai-result"></div>
       </div>
@@ -529,6 +622,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
             <div class="chat-bubble ai-bubble">안녕하세요! 식단 상담사입니다 🥗<br>오늘 드신 음식이나 식단 고민을 자유롭게 말씀해 주세요.<br><br><span style="font-size:11px;opacity:.7">예: "오늘 점심에 삼겹살 2인분 먹었어" / "다이어트 중인데 야식이 먹고 싶어" / "단백질 보충 어떻게 해?"</span></div>
           </div>
           <div style="padding:10px 12px;border-top:.5px solid var(--border);display:flex;gap:8px;align-items:flex-end">
+    <div id="ai-chat-usage-badge" style="font-size:11px;color:var(--text3);text-align:right;padding:4px 12px 0"></div>
             <textarea id="chat-input" placeholder="메시지 입력..." style="flex:1;background:var(--surface2);border:.5px solid var(--border2);border-radius:10px;padding:9px 10px;color:var(--text);font-size:14px;font-family:inherit;resize:none;min-height:40px;max-height:100px;outline:none;line-height:1.5" oninput="autoResizeChat(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat();}"></textarea>
             <button onclick="sendChat()" style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -717,6 +811,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 </div>
 
 <script>
+
+
+function renderAiUsageBadge(){
+  var u=getAiUsage();
+  var dietRemain=Math.max(0,AI_LIMIT.diet-(u.diet||0));
+  var chatRemain=Math.max(0,AI_LIMIT.chat-(u.chat||0));
+  var db=document.getElementById('ai-diet-usage-badge');
+  if(db)db.textContent='오늘 식단 생성: '+dietRemain+'/'+AI_LIMIT.diet+'회 남음';
+  var cb=document.getElementById('ai-chat-usage-badge');
+  if(cb)cb.textContent='오늘 상담: '+chatRemain+'/'+AI_LIMIT.chat+'회 남음';
+}
 function addMemberM(){openModal('m-add-member');}
 function addProgM(){
   // Reset fields when opening
@@ -912,7 +1017,9 @@ function lsnRecentHTML(m){
         (r.comment?'<div style="font-size:11px;color:var(--text2);margin-top:2px">💬 '+r.comment.slice(0,40)+(r.comment.length>40?'...':'')+'</div>':'')+
       '</div>';
     } else {
-      var exStr2=(r.exercises||[]).slice(0,3).map(function(e){return e.n;}).join(' · ');
+      var exStr2=(r.exercises||[]).slice(0,3).map(function(e){
+        return e.n+(e.wt||e.kg?' '+(e.wt||e.kg)+'kg':'');
+      }).join(' · ');
       return '<div style="padding:10px 12px;background:var(--surface2);border-radius:10px;margin-bottom:6px;border-left:3px solid var(--amber)">'+
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">'+
           '<span style="font-size:16px">🏃</span>'+
@@ -920,6 +1027,7 @@ function lsnRecentHTML(m){
           '<span style="font-size:10px;padding:1px 5px;border-radius:4px;background:rgba(210,153,34,.12);color:var(--amber)">개인</span>'+
         '</div>'+
         (exStr2?'<div style="font-size:11px;color:var(--text3)">🏋️ '+exStr2+'</div>':'')+
+        (r.note?'<div style="font-size:11px;color:var(--text2);margin-top:2px">📝 '+r.note.slice(0,40)+(r.note.length>40?'...':'')+'</div>':'')+
       '</div>';
     }
   }).join('');
@@ -985,11 +1093,13 @@ function renderLsnLog(){
         (r.nextGoal?'<div style="font-size:11px;color:var(--text3);margin-top:3px">🎯 '+r.nextGoal+'</div>':'')+
       '</div>';
     } else {
-      // 개인 운동기록
+      // 개인 운동기록 - 중량/횟수/세트 컬럼 표시
       var exRows2=(r.exercises||[]).map(function(e){
-        return '<div style="display:grid;grid-template-columns:1fr auto;gap:4px;padding:3px 0;border-bottom:.5px solid var(--border)">'
+        return '<div style="display:grid;grid-template-columns:1fr 55px 45px 45px;gap:4px;padding:4px 0;border-bottom:.5px solid var(--border)">'
           +'<div style="font-size:12px;font-weight:600;color:var(--text)">'+e.n+'</div>'
-          +'<div style="font-size:12px;color:var(--text3)">'+(e.s||'')+'</div>'
+          +'<div style="font-size:12px;text-align:center;color:var(--text2)">'+(e.wt||e.kg?((e.wt||e.kg)+'kg'):'—')+'</div>'
+          +'<div style="font-size:12px;text-align:center;color:var(--text2)">'+(e.reps?e.reps+'회':'—')+'</div>'
+          +'<div style="font-size:12px;text-align:center;color:var(--text2)">'+(e.sets?e.sets+'set':'—')+'</div>'
           +'</div>';
       }).join('');
       return '<div class="card" style="margin-bottom:8px;border-left:3px solid var(--amber)">'+
@@ -1001,11 +1111,22 @@ function renderLsnLog(){
                 '<span style="font-size:13px;font-weight:700">'+r.date+'</span>'+
                 '<span style="font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(210,153,34,.12);color:var(--amber);font-weight:600">개인운동</span>'+
               '</div>'+
+              (r.pain?'<div style="font-size:11px;color:var(--red);margin-top:1px">⚠ '+r.pain+'</div>':'')+
             '</div>'+
           '</div>'+
         '</div>'+
-        (exRows2?'<div style="margin-bottom:6px">'+exRows2+'</div>':'')+
+        (exRows2?
+          '<div style="margin-bottom:8px">'+
+            '<div style="display:grid;grid-template-columns:1fr 55px 45px 45px;gap:4px;margin-bottom:3px">'+
+              '<div style="font-size:10px;color:var(--text3)">운동</div>'+
+              '<div style="font-size:10px;color:var(--text3);text-align:center">중량</div>'+
+              '<div style="font-size:10px;color:var(--text3);text-align:center">횟수</div>'+
+              '<div style="font-size:10px;color:var(--text3);text-align:center">세트</div>'+
+            '</div>'+
+            exRows2+
+          '</div>':'')+
         (r.note?'<div style="font-size:12px;color:var(--text2);padding:7px 9px;background:var(--surface2);border-radius:8px;line-height:1.6">📝 '+r.note+'</div>':'')+
+        (r.goal?'<div style="font-size:11px;color:var(--brand);margin-top:4px">🎯 '+r.goal+'</div>':'')+
       '</div>';
     }
   }).join('');
@@ -1075,7 +1196,7 @@ function switchTab(n,btn){
     lsnTab('manage',lp);
   }
   if(n==='workout'){var wp=document.querySelector('#sec-workout .pill-tab');if(wp)wTab(wp.dataset.t||'schedule',wp);}
-  if(n==='food'){var fp=document.querySelector('#sec-food .pill-tab');fTab('ai',fp);}
+  if(n==='food'){var fp=document.querySelector('#sec-food .pill-tab');fTab('cal',fp);}
   if(n==='timer'){var tgm=document.getElementById('tg-main');tGuide('main',tgm);}
 }
 function wTab(t,btn){
@@ -1100,7 +1221,7 @@ function fTab(t,btn){
     var db=document.getElementById('food-db');if(db)db.style.display='none';
   });
   if(t==='cal')syncCalPage();
-  if(t==='ai')syncAIDietDisplay();
+  if(t==='ai'){syncAIDietDisplay();setTimeout(renderAiUsageBadge,50);}
 }
 
 // ========== AI DIET CHAT ==========
@@ -1130,6 +1251,8 @@ function showTyping(){
 function hideTyping(){var t=document.getElementById('typing-indicator');if(t)t.remove();}
 async function sendChat(){
   if(!AI_API_KEY){appendChatMsg('assistant','⚠ AI API 키가 설정되지 않았습니다. ⚙ PIN 설정에서 API 키를 입력해 주세요.');return;}
+  var _climit=checkAiLimit('chat');
+  if(!_climit.ok){appendChatMsg('assistant','⚠ 오늘 AI 상담 한도 초과 ('+AI_LIMIT.chat+'회/일)\n내일 다시 이용 가능합니다.');return;}
   var inp=document.getElementById('chat-input');if(!inp)return;
   var msg=inp.value.trim();if(!msg)return;
   inp.value='';inp.style.height='40px';
@@ -1143,24 +1266,25 @@ async function sendChat(){
   }
   var systemPrompt='당신은 친절하고 전문적인 스포츠 영양사 겸 식단 상담사입니다. 한국어로 대화하며 실용적이고 구체적인 조언을 제공합니다. 회원의 식단을 평가하고, 개선점을 제안하며, 목표 달성을 위한 맞춤 영양 가이드를 제공합니다. 너무 길지 않게 핵심만 간결하게 답하세요. '+chatCtx;
   try{
-    var resp=await fetch('https://api.anthropic.com/v1/messages',{
+    var resp=await fetch(getApiUrl(),{
       method:'POST',
       headers:getApiHeaders(),
-      body:JSON.stringify({
-        model:'claude-sonnet-4-20250514',max_tokens:600,
-        system:systemPrompt,
-        messages:chatHistory
-      })
+      body:toGeminiBody(chatHistory,600,systemPrompt)
     });
+    if(!resp.ok){var errBody2=await resp.text();throw new Error('HTTP '+resp.status+': '+errBody2.slice(0,200));}
     var data=await resp.json();
-    var reply=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
+    var reply=fromGeminiResponse(data);
     hideTyping();
+    incrementAiUsage('chat');
     chatHistory.push({role:'assistant',content:reply});
     if(chatHistory.length>20){chatHistory=chatHistory.slice(-20);}
     appendChatMsg('assistant',reply);
   }catch(e){
     hideTyping();
-    appendChatMsg('assistant','죄송합니다, 연결에 문제가 발생했습니다. 다시 시도해 주세요.');
+    var em=e.message||String(e);
+    var hint2=em.includes('Failed to fetch')||em.includes('NetworkError')?'네트워크 오류. 인터넷 연결을 확인해 주세요.':em.includes('401')||em.includes('403')?'API 키를 확인해 주세요.':em;
+    appendChatMsg('assistant','⚠ 오류: '+hint2);
+    console.error('sendChat error:',e);
   }
 }
 
@@ -1457,7 +1581,7 @@ function drawInbodyChart(hist){
 // ========== SCHEDULE TABS ==========
 function schedTab(t,btn){
   document.querySelectorAll('#sec-schedule .pill-tab').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
+  if(btn)btn.classList.add('active');
   document.getElementById('sched-plan').style.display=t==='plan'?'block':'none';
   document.getElementById('sched-template').style.display=t==='template'?'block':'none';
   if(t==='template')renderTemplates();
@@ -1885,7 +2009,8 @@ function saveLesson(){
   }
   if(!m.lessons)m.lessons=[];
   var noshow=window._lexNoshow||false;
-  var lesson={date:date,cond:noshow?0:cond,pain:pain,comment:comment,nextGoal:nextGoal,exercises:noshow?[]:exercises,noshow:noshow,ts:Date.now()};
+  var ts=Date.now();
+  var lesson={date:date,cond:noshow?0:cond,pain:pain,comment:comment,nextGoal:nextGoal,exercises:noshow?[]:exercises,noshow:noshow,ts:ts};
   m.lessons.push(lesson);
   m.usedSessions=(m.usedSessions||0)+1;
   save();closeLessonModal();renderLsnManage();renderLsnLog();
@@ -1895,7 +2020,7 @@ function saveLesson(){
 function confirmDeleteLesson(ts){
   if(!confirm('이 레슨 기록을 삭제하시겠습니까?'))return;
   var m=M();if(!m)return;
-  var idx2=( m.lessons||[]).findIndex(function(l){return l.ts===ts;});
+  var idx2=(m.lessons||[]).findIndex(function(l){return l.ts===ts;});
   if(idx2>=0){m.lessons.splice(idx2,1);m.usedSessions=Math.max(0,(m.usedSessions||1)-1);}
   save();renderLsnManage();renderLsnLog();
 }
@@ -2276,23 +2401,127 @@ var currentMode=null; // 'trainer' | 'member'
 var currentMemberPin=null;
 var pinBuffer='';
 var pinTarget=null; // 'trainer' | 'member'
-var AI_API_KEY=''; // Anthropic API key
+
+// ========== AI 일일 사용량 제한 ==========
+var AI_LIMIT={diet:5,chat:20};
+
+function getAiUsage(){
+  var today=new Date().toISOString().slice(0,10);
+  try{
+    var raw=localStorage.getItem('pt_ai_usage');
+    if(raw){
+      var d=JSON.parse(raw);
+      if(d.date===today)return d;
+    }
+  }catch(e){}
+  return {date:today,diet:0,chat:0};
+}
+
+function saveAiUsage(u){
+  try{localStorage.setItem('pt_ai_usage',JSON.stringify(u));}catch(e){}
+}
+
+function checkAiLimit(type){
+  // type: 'diet' | 'chat'
+  var u=getAiUsage();
+  var limit=AI_LIMIT[type]||0;
+  var used=u[type]||0;
+  if(used>=limit){
+    return {ok:false,used:used,limit:limit,remain:0};
+  }
+  return {ok:true,used:used,limit:limit,remain:limit-used};
+}
+
+function incrementAiUsage(type){
+  var u=getAiUsage();
+  u[type]=(u[type]||0)+1;
+  saveAiUsage(u);
+  return u[type];
+}
+
+function getAiUsageSummary(){
+  var u=getAiUsage();
+  return {
+    diet:{used:u.diet||0,limit:AI_LIMIT.diet,remain:AI_LIMIT.diet-(u.diet||0)},
+    chat:{used:u.chat||0,limit:AI_LIMIT.chat,remain:AI_LIMIT.chat-(u.chat||0)}
+  };
+}
+
+var AI_API_KEY='AIzaSyDKKiwWkzUy5iYZvFr8EeATDnSMqDTtUxc'; // Anthropic API key
+
+
+// Gemini 응답 텍스트 추출
+function parseGeminiResp(data){
+  try{
+    return data.candidates[0].content.parts[0].text||'';
+  }catch(e){
+    // Anthropic 형식 폴백
+    try{return parseGeminiResp(data);}
+    catch(e2){return '';}
+  }
+}
 
 function getApiHeaders(){
-  return {'Content-Type':'application/json','x-api-key':AI_API_KEY,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};
+  return {'Content-Type':'application/json'};
+}
+function toGeminiBody(messages, maxTokens, system){
+  var contents=[];
+  if(system){contents.push({role:'user',parts:[{text:'[System]: '+system}]});contents.push({role:'model',parts:[{text:'알겠습니다.'}]});}
+  messages.forEach(function(m){
+    contents.push({role:m.role==='assistant'?'model':m.role,parts:[{text:typeof m.content==='string'?m.content:JSON.stringify(m.content)}]});
+  });
+  return JSON.stringify({contents:contents,generationConfig:{maxOutputTokens:maxTokens||1000}});
+}
+function fromGeminiResponse(data){
+  try{return data.candidates[0].content.parts[0].text||'';}catch(e){return '';}
+}
+function getApiUrl(maxTokens){
+  return 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+AI_API_KEY;
 }
 
 function initApp(){
-  // Check if trainer PIN is set
   var stored=localStorage.getItem('pt_trainer_pin');
   if(stored)TRAINER_PIN=stored;
-  // Load API key
   var storedKey=localStorage.getItem('pt_ai_api_key');
   if(storedKey)AI_API_KEY=storedKey;
-  // Show PIN screen
-  document.getElementById('pin-screen').style.display='flex';
+  // 로그인 상태 확인
+  var loginType=localStorage.getItem('pt_login_type');
+  if(loginType){
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('pin-screen').style.display='flex';
+  } else {
+    document.getElementById('login-screen').style.display='flex';
+    document.getElementById('pin-screen').style.display='none';
+  }
   document.querySelector('.app').style.display='none';
   document.getElementById('member-app').style.display='none';
+}
+
+function loginWithGoogle(){
+  // TODO: Firebase 연동 후 실제 구글 로그인 구현
+  var overlay=document.createElement('div');
+  overlay.id='google-modal';overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:9999;padding:24px';
+  overlay.innerHTML='<div style="background:var(--surface);border-radius:16px;padding:24px;max-width:300px;text-align:center">'
+    +'<div style="font-size:32px;margin-bottom:12px">🔧</div>'
+    +'<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px">Firebase 연동 준비 중</div>'
+    +'<div style="font-size:12px;color:var(--text3);line-height:1.7;margin-bottom:16px">구글 로그인은 Firebase 설정 후<br>활성화됩니다.<br>지금은 게스트로 시작해 주세요.</div>'
+    +'<button onclick="document.getElementById(\'google-modal\').remove()" style="width:100%;padding:11px;border-radius:10px;background:var(--brand);color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">확인</button>'
+    +'</div>';
+  document.body.appendChild(overlay);
+}
+
+function loginAsGuest(){
+  localStorage.setItem('pt_login_type','guest');
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('pin-screen').style.display='flex';
+}
+
+function logout(){
+  localStorage.removeItem('pt_login_type');
+  document.querySelector('.app').style.display='none';
+  document.getElementById('member-app').style.display='none';
+  document.getElementById('pin-screen').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
 }
 
 function selectMode(mode){
@@ -2402,16 +2631,63 @@ function enterMemberMode(memberId){
   document.querySelector('.app').style.display='none';
   document.getElementById('member-app').style.display='flex';
   document.getElementById('member-header-name').textContent=m.name+' 님';
-  // Reset to first tab
+  // 모든 탭 강제 리렌더링 후 첫 탭으로
+  renderMemberInfo();
+  renderMemberWorkout();
+  renderMemberFeedback();
+  renderMemberDiet();
+  renderMemberPersonal();
   mTab('info',document.querySelector('.member-nav .nav-item'));
 }
 
 function goMemberMode(){
-  // Show PIN screen in member mode directly
-  document.querySelector('.app').style.display='none';
-  document.getElementById('pin-screen').style.display='flex';
-  selectMode('member');
+  // 회원 PIN 팝업
+  var overlay=document.createElement('div');
+  overlay.id='member-pin-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999';
+  overlay.innerHTML='<div style="background:var(--surface);border-radius:16px;padding:24px 20px;width:280px;text-align:center">'
+    +'<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">회원 모드 전환</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:16px">회원 PIN을 입력해 주세요</div>'
+    +'<div id="mpin-dots" style="display:flex;justify-content:center;gap:10px;margin-bottom:16px">'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">'
+    +(function(){return [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(k){
+      if(k==='')return '<div></div>';
+      return '<button onclick="mpinKey('+JSON.stringify(k)+')" style="padding:14px;border-radius:10px;background:var(--surface2);border:.5px solid var(--border);color:var(--text);font-size:18px;font-weight:600;cursor:pointer;font-family:inherit">'+k+'</button>';
+    }).join('');})()
+    +'</div>'
+    +'<button onclick="closeMpinOverlay()" style="width:100%;padding:10px;border-radius:10px;background:var(--surface2);border:none;color:var(--text3);font-size:13px;cursor:pointer;font-family:inherit;margin-top:4px">취소</button>'
+    +'</div>';
+  document.body.appendChild(overlay);
+  window._mpinBuf='';
 }
+function mpinKey(k){
+  if(k==='⌫'){window._mpinBuf=(window._mpinBuf||'').slice(0,-1);}
+  else if((window._mpinBuf||'').length<4){window._mpinBuf=(window._mpinBuf||'')+String(k);}
+  var dots=document.querySelectorAll('#mpin-dots span');
+  dots.forEach(function(d,i){d.style.background=i<window._mpinBuf.length?'var(--brand)':'var(--surface3)';});
+  if(window._mpinBuf.length===4){
+    setTimeout(function(){
+      // 해당 PIN의 회원 찾기
+      var found=S.members.find(function(m){return String(m.pin||'').padStart(4,'0')===window._mpinBuf||String(m.id)===window._mpinBuf;});
+      if(found){
+        closeMpinOverlay();
+        enterMemberMode(found.id);
+      } else {
+        // PIN 불일치 - 빨간 표시
+        window._mpinBuf='';
+        var d2=document.querySelectorAll('#mpin-dots span');
+        d2.forEach(function(d){d.style.background='var(--red)';});
+        setTimeout(function(){d2.forEach(function(d){d.style.background='var(--surface3)';});},600);
+      }
+    },120);
+  }
+}
+function closeMpinOverlay(){var o=document.getElementById('member-pin-overlay');if(o)o.remove();window._mpinBuf='';}
 function exitMemberMode(){
   currentMode=null;
   document.getElementById('member-app').style.display='none';
@@ -2425,6 +2701,79 @@ function backToTrainer(){
   document.getElementById('pin-screen').style.display='none';
   document.querySelector('.app').style.display='flex';
   currentMode='trainer';
+  // 트레이너 화면 전체 리렌더링
+  renderChips(document.querySelector('.tab-btn.active')?document.querySelector('.tab-btn.active').dataset.sec:'overview');
+  renderOverview();
+  renderLsnManage();
+  renderLsnLog();
+}
+
+// 트레이너 모드에서 첫 화면(모드선택)으로 나가기
+function exitTrainerMode(){
+  currentMode=null;
+  document.querySelector('.app').style.display='none';
+  document.getElementById('member-app').style.display='none';
+  document.getElementById('pin-screen').style.display='flex';
+  backToPinMode();
+}
+
+// 회원모드에서 트레이너 전환 시 PIN 입력 팝업
+function requestTrainerPin(){
+  var overlay=document.createElement('div');
+  overlay.id='trainer-pin-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:9999';
+  overlay.innerHTML=
+    '<div style="background:var(--surface);border-radius:16px;padding:24px 20px;width:280px;text-align:center">'
+    +'<div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px">트레이너 모드 전환</div>'
+    +'<div style="font-size:12px;color:var(--text3);margin-bottom:16px">트레이너 PIN을 입력해 주세요</div>'
+    +'<div id="tpin-dots" style="display:flex;justify-content:center;gap:10px;margin-bottom:16px">'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'<span style="width:12px;height:12px;border-radius:50%;background:var(--surface3);display:inline-block"></span>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px">'
+    +(function(){
+      return [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(k){
+        if(k==='')return '<div></div>';
+        return '<button onclick="tpinKey('+JSON.stringify(k)+')" style="padding:14px;border-radius:10px;background:var(--surface2);border:.5px solid var(--border);color:var(--text);font-size:18px;font-weight:600;cursor:pointer;font-family:inherit">'+k+'</button>';
+      }).join('');
+    })()
+    +'</div>'
+    +'<button onclick="closeTpinOverlay()" style="width:100%;padding:10px;border-radius:10px;background:var(--surface2);border:none;color:var(--text3);font-size:13px;cursor:pointer;font-family:inherit;margin-top:4px">취소</button>'
+    +'</div>';
+  document.body.appendChild(overlay);
+  window._tpinBuf='';
+}
+
+function tpinKey(k){
+  if(k==='⌫'){window._tpinBuf=window._tpinBuf.slice(0,-1);}
+  else if(window._tpinBuf.length<4){window._tpinBuf+=String(k);}
+  // 도트 업데이트
+  var dots=document.querySelectorAll('#tpin-dots span');
+  dots.forEach(function(d,i){d.style.background=i<window._tpinBuf.length?'var(--brand)':'var(--surface3)';});
+  // 4자리 입력 완료
+  if(window._tpinBuf.length===4){
+    setTimeout(function(){
+      if(window._tpinBuf===TRAINER_PIN){
+        closeTpinOverlay();
+        backToTrainer();
+      } else {
+        window._tpinBuf='';
+        var dots2=document.querySelectorAll('#tpin-dots span');
+        dots2.forEach(function(d){d.style.background='var(--red)';});
+        setTimeout(function(){
+          dots2.forEach(function(d){d.style.background='var(--surface3)';});
+        },600);
+      }
+    },120);
+  }
+}
+
+function closeTpinOverlay(){
+  var o=document.getElementById('trainer-pin-overlay');
+  if(o)o.remove();
+  window._tpinBuf='';
 }
 
 // ========== MEMBER MODE TABS ==========
@@ -2434,7 +2783,7 @@ function mTab(name,btn,subTab){
   document.querySelectorAll('.msec').forEach(function(s){s.classList.remove('active');});
   var sec=document.getElementById('msec-'+name);
   if(sec)sec.classList.add('active');
-  if(name==='info')renderMemberInfo();
+  if(name==='info'){renderMemberInfo();}
   if(name==='workout'){
     if(subTab)_mWorkoutSubTab=subTab;
     renderMemberWorkout();
@@ -2517,6 +2866,7 @@ function memberSaveInbody(){
   t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;font-weight:600;z-index:400;white-space:nowrap';
   t.textContent='인바디 저장 완료!';document.body.appendChild(t);setTimeout(function(){t.remove();},1800);
   renderMemberInfo();
+  syncCalPage();
 }
 
 // ── 오늘 운동 탭 ──
@@ -2524,11 +2874,10 @@ var _mWorkoutSubTab='personal'; // 'personal' | 'pt'
 function mWorkoutSubTab(tab, btn){
   _mWorkoutSubTab=tab;
   document.querySelectorAll('#msec-workout .mwsub-tab').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
-  document.getElementById('mwsub-pt').style.display=(tab==='pt'?'block':'none');
-  document.getElementById('mwsub-personal').style.display=(tab==='personal'?'block':'none');
+  if(btn)btn.classList.add('active');
+  var pt=document.getElementById('mwsub-pt');if(pt)pt.style.display=(tab==='pt'?'block':'none');
+  var pe=document.getElementById('mwsub-personal');if(pe)pe.style.display=(tab==='personal'?'block':'none');
 }
-
 function renderMemberWorkout(){
   var m=M();var el=document.getElementById('msec-workout');if(!el)return;
   var today=new Date().getDay();
@@ -2664,30 +3013,37 @@ function renderPersonalWorkoutHtml(m){
     +'<span style="font-size:14px;font-weight:700;color:var(--text)">운동기록</span>'
     +'<button class="btn btn-primary" style="padding:6px 12px;font-size:12px" onclick="openMemberAddWorkout()">+ 기록하기</button>'
     +'</div>';
-  if(!m.personalWorkouts||!m.personalWorkouts.length){
-    html+='<div class="card" style="text-align:center;padding:24px;color:var(--text3)">개인 운동 기록이 없습니다.</div>';
+  // ── 수업기록(lessons) + 개인기록(personalWorkouts) 합치기 ──
+  var lessonItems=(m.lessons||[]).map(function(l){
+    var condEmojis2={5:'😄',4:'🙂',3:'😐',2:'😔',1:'😫'};
+    return {date:l.date,note:l.comment||'',goal:l.nextGoal||'',pain:l.pain||'',noshow:l.noshow,condition:l.cond,condEmoji:condEmojis2[l.cond]||'',exercises:l.exercises||[],_type:'lesson',ts:l.ts};
+  });
+  var personalItems=(m.personalWorkouts||[]).map(function(w){return Object.assign({},w,{_type:'personal'});});
+  var allItems=lessonItems.concat(personalItems).sort(function(a,b){return b.date.localeCompare(a.date)||(b.ts-a.ts);});
+
+  if(!allItems.length){
+    html+='<div class="card" style="text-align:center;padding:24px;color:var(--text3)">운동 기록이 없습니다.</div>';
   } else {
-    var sorted=[].concat(m.personalWorkouts).sort(function(a,b){return b.date.localeCompare(a.date);});
-    sorted.forEach(function(w){
-      var condEmoji=condEmojis[w.condition]||'';
+    allItems.forEach(function(w){
+      var condEmoji=w.condEmoji||(condEmojis[w.condition]||'');
       var condCol=condColors[w.condition]||'var(--border2)';
-      html+='<div class="card" style="margin-bottom:8px;border-left:3px solid '+condCol+'">'
-        // ── 카드 헤더 ──
+      var isLesson=w._type==='lesson';
+      html+='<div class="card" style="margin-bottom:8px;border-left:3px solid '+(isLesson?'var(--brand)':condCol)+'">'
         +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">'
         +'<div style="flex:1;min-width:0">'
         +'<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">'
         +(condEmoji?'<span style="font-size:17px;line-height:1">'+condEmoji+'</span>':'')
         +'<span style="font-size:13px;font-weight:700;color:var(--text)">'+w.date+'</span>'
+        +(isLesson?'<span style="font-size:9px;font-weight:700;background:var(--brand-light);color:var(--brand);padding:2px 7px;border-radius:99px;flex-shrink:0">💪 수업</span>':'<span style="font-size:9px;font-weight:700;background:var(--surface2);color:var(--text3);padding:2px 7px;border-radius:99px;flex-shrink:0">🏃 개인</span>')
         +(w.noshow?'<span style="font-size:9px;font-weight:700;background:var(--amber-light);color:var(--amber);padding:2px 7px;border-radius:99px;flex-shrink:0">노쇼</span>':'')
         +'</div>'
         +(w.pain?'<div style="font-size:11px;color:var(--red);margin-top:2px">🩹 '+w.pain+'</div>':'')
         +(w.note?'<div style="font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5">'+w.note+'</div>':'')
         +(w.goal?'<div style="font-size:11px;color:var(--brand);margin-top:3px">🎯 '+w.goal+'</div>':'')
         +'</div>'
-        +'<button onclick="delPersonalWorkout('+w.ts+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;flex-shrink:0;margin-left:8px">✕</button>'
+        +(isLesson?'':('<button onclick="delPersonalWorkout('+w.ts+')" style="background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;flex-shrink:0;margin-left:8px">✕</button>'))
         +'</div>';
       if(w.exercises&&w.exercises.length){
-        // 컬럼 헤더
         html+='<div style="display:grid;grid-template-columns:1fr 56px 44px 38px;gap:4px;padding:4px 0;border-bottom:.5px solid var(--border2);margin-bottom:2px">'
           +'<div style="font-size:9px;color:var(--text3);font-weight:600">운동명</div>'
           +'<div style="font-size:9px;color:var(--text3);font-weight:600;text-align:center">kg</div>'
@@ -2697,7 +3053,7 @@ function renderPersonalWorkoutHtml(m){
         w.exercises.forEach(function(ex){
           html+='<div style="display:grid;grid-template-columns:1fr 56px 44px 38px;gap:4px;padding:5px 0;border-bottom:.5px solid var(--border)">'
             +'<span style="font-size:12px;color:var(--text);font-weight:500">'+ex.n+'</span>'
-            +'<span style="font-size:12px;color:var(--text2);text-align:center">'+(ex.kg||'—')+'</span>'
+            +'<span style="font-size:12px;color:var(--text2);text-align:center">'+(ex.wt||ex.kg||'—')+'</span>'
             +'<span style="font-size:12px;color:var(--text2);text-align:center">'+(ex.reps||'—')+'</span>'
             +'<span style="font-size:12px;color:var(--text2);text-align:center">'+(ex.sets||'—')+'</span>'
             +'</div>';
@@ -2782,18 +3138,49 @@ function renderMemberFeedback(){
 // ── AI 식단 탭 ──
 function renderMemberDiet(){
   var m=M();var el=document.getElementById('msec-diet');if(!el)return;
-  var intake=Math.round(m.bmr*1.375*(m.plan==='diet'?.8:m.plan==='bulk'?1.1:1));
-  el.innerHTML='<div class="pill-tabs">'
+  var intake=m.calcData?m.calcData.intake:Math.round(m.bmr*1.375*(m.plan==='diet'?.8:m.plan==='bulk'?1.1:1));
+  var calcCard='';
+  if(m.calcData){
+    var cd=m.calcData;
+    var goalTxt=cd.goal==='diet'?'다이어트':cd.goal==='bulk'?'벌크업':'유지';
+    var defVal=Math.abs(cd.maintain-cd.intake);
+    var defTxt=cd.goal==='diet'?'차감 -'+defVal.toLocaleString()+'kcal':cd.goal==='bulk'?'+'+defVal.toLocaleString()+'kcal':'';
+    var monthsStr='';
+    if(cd.weeks>0){var mo=Math.floor(cd.weeks/4.33*10)/10;monthsStr=mo+'달 ('+cd.weeks+'주)';}
+    calcCard='<div class="card" style="margin-bottom:8px">'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
+      +'<div style="font-size:13px;font-weight:700;color:var(--text)">📊 칼로리 플랜</div>'
+      +'<div style="font-size:10px;color:var(--text3)">'+cd.savedAt+' 저장</div>'
+      +'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'
+      +'<div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center">'
+        +'<div style="font-size:9px;color:var(--text3);margin-bottom:3px">유지 칼로리</div>'
+        +'<div style="font-size:15px;font-weight:700;color:var(--text)">'+cd.maintain.toLocaleString()+'kcal</div>'
+      +'</div>'
+      +'<div style="background:rgba(46,160,67,.08);border-radius:10px;padding:10px;text-align:center">'
+        +'<div style="font-size:9px;color:var(--text3);margin-bottom:3px">권장 섭취</div>'
+        +'<div style="font-size:15px;font-weight:700;color:var(--brand)">'+cd.intake.toLocaleString()+'kcal</div>'
+        +(defTxt?'<div style="font-size:10px;color:var(--red);font-weight:600;margin-top:1px">'+defTxt+'</div>':'')
+      +'</div>'
+      +'<div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center">'
+        +'<div style="font-size:9px;color:var(--text3);margin-bottom:3px">목표</div>'
+        +'<div style="font-size:14px;font-weight:700;color:var(--text)">'+goalTxt+'</div>'
+      +'</div>'
+      +(monthsStr?'<div style="background:var(--surface2);border-radius:10px;padding:10px;text-align:center">'
+        +'<div style="font-size:9px;color:var(--text3);margin-bottom:3px">예상 기간</div>'
+        +'<div style="font-size:13px;font-weight:700;color:var(--amber)">'+monthsStr+'</div>'
+      +'</div>':'')
+      +'</div>'
+      +'</div>';
+  }
+  el.innerHTML=calcCard+'<div class="pill-tabs">'
     +'<button class="pill-tab active" data-tab="ai" onclick="mDietTabBtn(this)">AI 식단 추천</button>'
     +'<button class="pill-tab" data-tab="chat" onclick="mDietTabBtn(this)">AI 상담</button>'
     +'</div>'
     +'<div id="mdiet-ai">'
     +'<div class="card">'
     +'<div class="card-title">AI 식단 설정</div>'
-    +'<div style="background:var(--surface2);border-radius:10px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;text-align:center">'
-    +'<div><div style="font-size:9px;color:var(--text3)">권장 칼로리</div><div style="font-size:16px;font-weight:700;color:var(--amber)">'+intake+'kcal</div></div>'
-    +'<div><div style="font-size:9px;color:var(--text3)">목표</div><div style="font-size:14px;font-weight:700;color:var(--text)">'+(m.plan==='diet'?'다이어트':m.plan==='bulk'?'벌크업':'유지')+'</div></div>'
-    +'</div>'
+
     +'<div style="margin-bottom:8px"><div style="font-size:10px;color:var(--text3);margin-bottom:4px">기피 식품 (선택)</div><input class="form-input" type="text" id="mb-avoid" placeholder="예: 유제품, 밀가루..." style="width:100%;padding:8px 10px;font-size:13px"></div>'
     +'<div style="background:var(--surface2);border-radius:10px;padding:10px 12px;margin-bottom:10px">'
     +'<div style="font-size:10px;font-weight:700;color:var(--text3);margin-bottom:8px">개인 특이사항 (선택)</div>'
@@ -2863,6 +3250,12 @@ function mDietTab(t,btn){
   document.getElementById('mdiet-chat').style.display=t==='chat'?'block':'none';
 }
 async function mbGenDiet(intake){
+  var _mlimit=checkAiLimit('diet');
+  if(!_mlimit.ok){
+    var _mdr=document.getElementById('mb-diet-result');
+    if(_mdr)_mdr.innerHTML='<div class="card" style="text-align:center;padding:20px"><div style="font-size:24px;margin-bottom:8px">⚠️</div><div style="font-weight:700;margin-bottom:6px">오늘 AI 식단 한도 초과</div><div style="font-size:13px;color:var(--text3)">하루 '+AI_LIMIT.diet+'회 제한 · 내일 다시 이용 가능합니다</div></div>';
+    return;
+  }
   var m=M();
   var carb=Math.round(intake*.5/4),prot=Math.round(intake*.3/4),fat=Math.round(intake*.2/9);
   var meals=parseInt(document.getElementById('ai-meals').value)||3;
@@ -2878,17 +3271,23 @@ async function mbGenDiet(intake){
     +'형식: {"meals":[{"name":"아침","time":"07:00","foods":[{"name":"음식","amount":"양","carb":숫자,"prot":숫자,"fat":숫자,"kcal":숫자}]}],"tip":"팁"}\n'
     +'한국 음식 위주, 실용적으로. JSON만 출력.';
   try{
-    var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:getApiHeaders(),body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:2000,messages:[{role:'user',content:prompt}]})});
+    var resp=await fetch(getApiUrl(),{method:'POST',headers:getApiHeaders(),body:toGeminiBody([{role:'user',content:prompt}],2000)});
     var data=await resp.json();
-    var text=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
+    var text=fromGeminiResponse(data);
     var diet=JSON.parse(text.replace(/```json|```/g,'').trim());
-    renderDiet(diet);
+    incrementAiUsage('diet');renderDiet(diet);
     // move result to mb-diet-result
     (document.getElementById('mb-diet-result')||{innerHTML:''}).innerHTML=document.getElementById('ai-result').innerHTML;
     (document.getElementById('ai-result')||{innerHTML:''}).innerHTML='';
   }catch(e){(document.getElementById('mb-diet-result')||{innerHTML:''}).innerHTML='<div style="color:var(--red);font-size:13px">⚠ 생성 실패</div>';}
 }
 async function mbSendChat(){
+  var _mclimit=checkAiLimit('chat');
+  if(!_mclimit.ok){
+    var _mcb=document.getElementById('mb-chat-messages');
+    if(_mcb){var _merr=document.createElement('div');_merr.className='chat-bubble ai-bubble';_merr.textContent='⚠ 오늘 AI 상담 한도 초과 ('+AI_LIMIT.chat+'회/일). 내일 다시 이용 가능합니다.';_mcb.appendChild(_merr);}
+    return;
+  }
   if(!AI_API_KEY){var box=document.getElementById('mb-chat-messages');if(box){var eb=document.createElement('div');eb.className='chat-bubble ai-bubble';eb.innerHTML='⚠ AI API 키가 설정되지 않았습니다.<br>트레이너 모드 → ⚙ PIN 설정에서 API 키를 입력해 주세요.';box.appendChild(eb);box.scrollTop=box.scrollHeight;}return;}
   var inp=document.getElementById('mb-chat-input');if(!inp||!inp.value.trim())return;
   var msg=inp.value.trim();inp.value='';
@@ -2901,10 +3300,11 @@ async function mbSendChat(){
   var td=document.createElement('div');td.className='typing-indicator';td.innerHTML='<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';box.appendChild(td);box.scrollTop=box.scrollHeight;
   var sys='전문 스포츠 영양사. 한국어로 친절하고 간결하게. 회원정보: 이름='+m.name+', 체중='+m.weight+'kg, 목표='+m.targetWeight+'kg, 플랜='+(m.plan==='diet'?'다이어트':m.plan==='bulk'?'벌크업':'유지');
   try{
-    var resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:getApiHeaders(),body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system:sys,messages:mbChatHistory})});
+    var resp=await fetch(getApiUrl(),{method:'POST',headers:getApiHeaders(),body:toGeminiBody(mbChatHistory,500,sys)});
+    if(!resp.ok){var errBody2=await resp.text();throw new Error('HTTP '+resp.status+': '+errBody2.slice(0,200));}
     var data=await resp.json();
-    var reply=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
-    td.remove();mbChatHistory.push({role:'assistant',content:reply});
+    var reply=fromGeminiResponse(data);
+    td.remove();incrementAiUsage('chat');mbChatHistory.push({role:'assistant',content:reply});
     var ab=document.createElement('div');ab.className='chat-bubble ai-bubble';ab.innerHTML=reply.replace(/\n/g,'<br>');box.appendChild(ab);box.scrollTop=box.scrollHeight;
     if(mbChatHistory.length>20)mbChatHistory=mbChatHistory.slice(-20);
   }catch(e){td.remove();var eb=document.createElement('div');eb.className='chat-bubble ai-bubble';eb.textContent='연결 오류. 다시 시도해 주세요.';box.appendChild(eb);}
@@ -2981,7 +3381,21 @@ function _buildMbOverlayHTML(){
 }
 
 function openMemberAddWorkout(prefilledExs){
-  _mbWorkoutExs=prefilledExs||[];
+  // 매크로 프로그램 운동 + 해당 주 무게 자동 채우기 (별도 prefilledExs 없을 때)
+  if(!prefilledExs){
+    var m=M();
+    var progs=m.programs||[];
+    if(progs.length){
+      prefilledExs=progs.map(function(p){
+        var selWk=getProgSelWeek(p.id);
+        var wt=getWeekWeight(p,selWk);
+        return {n:p.name,kg:wt?String(wt):'',reps:p.reps?String(p.reps):'',sets:p.sets?String(p.sets):''};
+      });
+    } else {
+      prefilledExs=[];
+    }
+  }
+  _mbWorkoutExs=prefilledExs;
   _mbPwCondition=0;
   _mbNoShow=false;
   var overlay=document.createElement('div');
@@ -3078,15 +3492,20 @@ function saveMemberWorkout(){
   save();
   document.getElementById('mb-workout-overlay').remove();
   renderMemberPersonal();
+  renderMemberInfo();
+  // 오늘운동 탭 갱신
   var mwsub=document.getElementById('mwsub-personal');
-  if(mwsub&&mwsub.style.display!=='none'){mwsub.innerHTML=renderPersonalWorkoutHtml(m);}
+  if(mwsub){mwsub.innerHTML=renderPersonalWorkoutHtml(M());}
 }
 function delPersonalWorkout(ts){
-  var m=M();m.personalWorkouts=(m.personalWorkouts||[]).filter(function(w){return w.ts!==ts;});
+  var m=M();
+  m.personalWorkouts=(m.personalWorkouts||[]).filter(function(w){return w.ts!==ts;});
   save();
   renderMemberPersonal();
   var mwsub=document.getElementById('mwsub-personal');
-  if(mwsub)mwsub.innerHTML=renderPersonalWorkoutHtml(m);
+  if(mwsub)mwsub.innerHTML=renderPersonalWorkoutHtml(M());
+  // 내 정보(최근기록) 즉시 갱신
+  renderMemberInfo();
 }
 
 // ── PIN settings in trainer mode ──
@@ -3105,7 +3524,7 @@ function openPinSettings(){
     +'<div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:8px">트레이너 PIN</div>'
     +'<input type="number" max="9999" min="0" id="trainer-pin-input" placeholder="4자리" value="'+TRAINER_PIN+'" style="width:100%;padding:9px 10px;border-radius:10px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text);font-size:16px;text-align:center;font-family:inherit;margin-bottom:14px">'
     +'<div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:6px">AI API 키 <span style="font-weight:400;color:var(--text3);font-size:10px">(AI 상담 기능에 필요)</span></div>'
-    +'<input type="password" id="api-key-input" placeholder="sk-ant-..." value="'+AI_API_KEY+'" style="width:100%;padding:9px 10px;border-radius:10px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text);font-size:13px;font-family:inherit;margin-bottom:14px">'
+    +'<input type="password" id="api-key-input" placeholder="AIza..." value="'+AI_API_KEY+'" style="width:100%;padding:9px 10px;border-radius:10px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text);font-size:13px;font-family:inherit;margin-bottom:14px">'
     +'<div style="font-size:11px;font-weight:600;color:var(--text3);margin-bottom:8px">회원별 PIN</div>'
     +memberOpts
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px">'
@@ -3305,12 +3724,12 @@ async function genBodyAI(){
     +'형식: {"issues":[{"name":"부위","cause":"원인","exercises":[{"name":"운동명","how":"방법","sets":"3x12","tip":"주의"}],"stretch":[{"name":"스트레칭명","how":"방법","hold":"30초"}]}],"overall_tip":"팁"}\n'
     +'JSON만 출력. 다른 텍스트 없음.';
   try{
-    var resp=await fetch('https://api.anthropic.com/v1/messages',{
+    var resp=await fetch(getApiUrl(),{
       method:'POST',headers:getApiHeaders(),
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:3000,messages:[{role:'user',content:prompt}]})
+      body:toGeminiBody([{role:'user',content:prompt}],3000)
     });
     var data=await resp.json();
-    var text=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');
+    var text=fromGeminiResponse(data);
     var result=JSON.parse(text.replace(/```json|```/g,'').trim());
     renderBodyAI(result,selected);
   }catch(e){
@@ -3649,6 +4068,36 @@ function saveSetLog(progId,week){
   var needed=Math.ceil(sets/2); // need at least half sets as success to advance weight
   var passed=successCount>=needed;
   S.setLogs[weekResultKey(progId,week)]=passed?'pass':'fail';
+
+  // ── 레슨/개인운동 자동 등록 ──
+  var today=new Date().toISOString().slice(0,10);
+  var exEntry={n:p.name,wt:String(getWeekWeight(p,week)||''),reps:String(p.reps||''),sets:String(successCount)+'/'+String(sets)};
+
+  if(currentMode==='trainer'){
+    // 트레이너: 레슨으로 등록
+    if(!m.lessons)m.lessons=[];
+    var existLesson=m.lessons.find(function(l){return l.date===today&&l._fromSet;});
+    if(existLesson){
+      // 같은 날짜 레슨에 합치기
+      if(!existLesson.exercises)existLesson.exercises=[];
+      existLesson.exercises.push(exEntry);
+    } else {
+      m.lessons.push({date:today,cond:3,pain:'',comment:'',nextGoal:'',exercises:[exEntry],noshow:false,ts:Date.now(),_fromSet:true});
+      m.usedSessions=(m.usedSessions||0)+1;
+    }
+    renderLsnManage();renderLsnLog();
+  } else if(currentMode==='member'){
+    // 회원: 개인운동으로 등록
+    if(!m.personalWorkouts)m.personalWorkouts=[];
+    var existPW=m.personalWorkouts.find(function(w){return w.date===today&&w._fromSet;});
+    if(existPW){
+      if(!existPW.exercises)existPW.exercises=[];
+      existPW.exercises.push(exEntry);
+    } else {
+      m.personalWorkouts.push({date:today,note:'',goal:'',pain:'',condition:3,exercises:[exEntry],_fromSet:true,ts:Date.now()});
+    }
+  }
+
   save();
   refreshHistoryRow(progId,week);
   // Show feedback
@@ -3938,9 +4387,15 @@ function setMeals(val,btn){
 }
 function syncCalPage(){
   var m=M();
+  // hidden input 업데이트
   document.getElementById('i-bmr').value=m.bmr;
   document.getElementById('i-wt').value=m.weight;
   document.getElementById('i-tgt').value=m.targetWeight;
+  // 표시 박스 업데이트
+  var bmrDisp=document.getElementById('i-bmr-display');
+  if(bmrDisp)bmrDisp.textContent=m.bmr.toLocaleString();
+  var wtDisp=document.getElementById('i-wt-display');
+  if(wtDisp)wtDisp.textContent=m.weight;
   var goalEl=document.getElementById('i-goal');if(goalEl)goalEl.value=m.plan||'diet';
   var actVal=parseFloat(document.getElementById('i-act').value)||1.375;
   document.querySelectorAll('.act-btn').forEach(function(b){
@@ -3958,20 +4413,91 @@ function doCalc(){
   const act=parseFloat(document.getElementById('i-act').value)||1.375;
   const goal=document.getElementById('i-goal').value;
   const maintain=Math.round(bmr*act);
-  const adj=goal==='diet'?-.2:goal==='bulk'?.1:0;
+  // 슬라이더 범위 목표에 따라 조정
+  var slider=document.getElementById('adj-slider');
+  var adjLabel=document.getElementById('adj-label');
+  var adjMinLabel=document.getElementById('adj-min-label');
+  var adjMaxLabel=document.getElementById('adj-max-label');
+  if(slider){
+    if(goal==='diet'){
+      slider.min=5;slider.max=30;slider.step=1;
+      if(parseInt(slider.value)<5)slider.value=20;
+      if(parseInt(slider.value)>30)slider.value=20;
+      if(adjLabel)adjLabel.textContent='차감률';
+      if(adjMinLabel)adjMinLabel.textContent='5%';
+      if(adjMaxLabel)adjMaxLabel.textContent='30%';
+    } else if(goal==='bulk'){
+      slider.min=5;slider.max=20;slider.step=1;
+      if(parseInt(slider.value)>20)slider.value=10;
+      if(adjLabel)adjLabel.textContent='증량률';
+      if(adjMinLabel)adjMinLabel.textContent='5%';
+      if(adjMaxLabel)adjMaxLabel.textContent='20%';
+    } else {
+      slider.min=0;slider.max=0;slider.value=0;
+      if(adjLabel)adjLabel.textContent='유지';
+    }
+    var adjValEl=document.getElementById('adj-val');
+    var _pct2=parseInt(slider.value);
+    if(adjValEl)adjValEl.textContent=(goal==='maintain'?'0':_pct2)+'%';
+    var _min2=parseInt(slider.min),_max2=parseInt(slider.max);
+    if(_max2>_min2){var _r2=((_pct2-_min2)/(_max2-_min2)*100).toFixed(1);slider.style.background='linear-gradient(to right,var(--brand) 0%,var(--brand) '+_r2+'%,var(--border2) '+_r2+'%,var(--border2) 100%)';}
+  }
+  var pct=slider?parseInt(slider.value):0;
+  const adj=goal==='diet'?-(pct/100):goal==='bulk'?(pct/100):0;
   const intake=Math.round(maintain*(1+adj));
-  const wkly=Math.abs(maintain*adj)/7700;
-  const weeks=wkly>0?Math.round(Math.abs(wt-tgt)/wkly):0;
+  // 하루 차감칼로리 → 주당 감량kg (7700kcal = 1kg)
+  const dailyDiff=Math.abs(maintain*adj);
+  const weeklyLoss=dailyDiff*7/7700;
+  const weeks=weeklyLoss>0?Math.round(Math.abs(wt-tgt)/weeklyLoss):0;
   S.intake=intake;S.wt=wt;
   var _rm=document.getElementById('r-maint');if(_rm)_rm.textContent=maintain.toLocaleString()+'kcal';
   var _ri=document.getElementById('r-intake');if(_ri)_ri.textContent=intake.toLocaleString()+'kcal';
-  var _rw=document.getElementById('r-weeks');if(_rw)_rw.textContent=weeks>0?'약 '+weeks+'주':'—';
+  var _def=document.getElementById('r-deficit');
+  if(_def){
+    var defVal=Math.abs(maintain-intake);
+    if(goal==='diet')_def.textContent='차감 -'+defVal.toLocaleString()+'kcal';
+    else if(goal==='bulk')_def.textContent='+'+defVal.toLocaleString()+'kcal';
+    else _def.textContent='';
+  }
+  var _rw=document.getElementById('r-weeks');
+  if(_rw){
+    if(weeks>0){
+      var months=(weeks/4.33);
+      var monthsFloor=Math.floor(months*10)/10;
+      _rw.innerHTML=monthsFloor+'달<br><span style="font-size:12px;font-weight:700;color:var(--red)">('+weeks+'주)</span>';
+    } else { _rw.textContent='—'; }
+  }
   var _cr=document.getElementById('cal-result');if(_cr)_cr.style.display='block';
   var _ak=document.getElementById('ai-kcal');if(_ak)_ak.value=intake;
   var _ag=document.getElementById('ai-goal');if(_ag)_ag.value=goal;
+  // 저장 버튼 표시
+  var _sb=document.getElementById('cal-save-btn');
+  if(_sb){_sb.style.display='block';_sb.onclick=function(){saveCalcToMember(maintain,intake,goal,weeks);};}
   updateAllMacros();
-  // Sync AI diet display cards
   syncAIDietDisplay();
+}
+function saveCalcToMember(maintain,intake,goal,weeks){
+  var m=M();if(!m)return;
+  m.calcData={maintain:maintain,intake:intake,goal:goal,weeks:weeks,savedAt:new Date().toISOString().slice(0,10)};
+  save();
+  renderMemberDiet();
+  // 저장 완료 토스트
+  var t=document.createElement('div');
+  t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;';
+  t.textContent='✅ 회원 식단 정보에 저장됐습니다';
+  document.body.appendChild(t);
+  setTimeout(function(){t.remove();},2000);
+}
+function onAdjSlider(){
+  var slider=document.getElementById('adj-slider');
+  var adjValEl=document.getElementById('adj-val');
+  var pct=parseInt(slider.value);
+  if(adjValEl)adjValEl.textContent=pct+'%';
+  // 슬라이더 그라데이션 업데이트
+  var min=parseInt(slider.min),max=parseInt(slider.max);
+  var ratio=((pct-min)/(max-min)*100).toFixed(1);
+  slider.style.background='linear-gradient(to right,var(--brand) 0%,var(--brand) '+ratio+'%,var(--border2) '+ratio+'%,var(--border2) 100%)';
+  doCalc();
 }
 function setMacroMode(mode,btn){
   S.macroMode=mode;
@@ -4152,6 +4678,17 @@ function updateCustom(){
 
 // ========== AI DIET ==========
 async function genAIDiet(){
+  // 일일 사용량 체크
+  var _dlimit=checkAiLimit('diet');
+  if(!_dlimit.ok){
+    (document.getElementById('ai-result')||{innerHTML:''}).innerHTML=
+      '<div class="card" style="text-align:center;padding:20px">'+
+        '<div style="font-size:24px;margin-bottom:8px">⚠️</div>'+
+        '<div style="font-weight:700;margin-bottom:6px">오늘 AI 식단 한도 초과</div>'+
+        '<div style="font-size:13px;color:var(--text3)">하루 '+AI_LIMIT.diet+'회 제한 · 내일 다시 이용 가능합니다</div>'+
+      '</div>';
+    return;
+  }
   const kcal=parseInt(document.getElementById('ai-kcal').value)||1722;
   const goal=document.getElementById('ai-goal').value;
   const carb=parseInt(document.getElementById('ai-carb').value)||215;
@@ -4175,12 +4712,22 @@ async function genAIDiet(){
 JSON형식(다른텍스트없이):{"meals":[{"name":"아침","time":"07:00","foods":[{"name":"음식명","amount":"양","carb":숫자,"prot":숫자,"fat":숫자,"kcal":숫자}]}],"tip":"특이사항 반영 핵심팁 1줄"}
 실용적인 한국 음식 위주로, 끼니별 합산이 전체 목표에 맞도록 구성하세요.`
   try{
-    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:getApiHeaders(),body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:prompt}]})});
+    const resp=await fetch(getApiUrl(),{method:'POST',headers:getApiHeaders(),body:toGeminiBody([{role:'user',content:prompt}],1200)});
+    if(!resp.ok){var errBody=await resp.text();throw new Error('HTTP '+resp.status+': '+errBody.slice(0,200));}
     const data=await resp.json();
-    const text=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    const text=parseGeminiResp(data);
     const diet=JSON.parse(text.replace(/```json|```/g,'').trim());
+    incrementAiUsage('diet');
     renderDiet(diet);
-  }catch(e){(document.getElementById('ai-result')||{innerHTML:''}).innerHTML=`<div class="card"><div style="color:var(--red);font-size:13px">⚠ 생성 실패. 다시 시도해주세요.</div><div style="color:var(--text3);font-size:11px;margin-top:4px">${e.message}</div></div>`;}
+  }catch(e){
+    var errMsg=e.message||String(e);
+    var hint='';
+    if(errMsg.includes('Failed to fetch')||errMsg.includes('NetworkError')){hint='네트워크 오류. 인터넷 연결을 확인해 주세요.';}
+    else if(errMsg.includes('CORS')){hint='CORS 오류. 앱을 서버에서 실행해 주세요.';}
+    else if(errMsg.includes('400')||errMsg.includes('401')||errMsg.includes('403')){hint='API 키 오류. 키를 확인해 주세요.';}
+    (document.getElementById('ai-result')||{innerHTML:''}).innerHTML='<div class="card"><div style="color:var(--red);font-size:13px">⚠ AI 생성 실패</div><div style="color:var(--text3);font-size:11px;margin-top:6px">'+(hint||errMsg)+'</div></div>';
+    console.error('genAIDiet error:',e);
+  }
 }
 function renderDiet(diet){
   var sk=0,sc=0,sp=0,sf=0;
@@ -4226,6 +4773,7 @@ function addMember(){
 
 // ========== TIMER ==========
 let tI=null,tS=0,tR=false,tC=false,tT=0;
+function setTimer(sec,label){tSet(sec);if(label){document.getElementById('ts').textContent=label;}tToggle();}
 function tToggle(){if(tR){clearInterval(tI);tR=false;document.getElementById('t-start').textContent='계속';document.getElementById('td').classList.remove('running');}else{tR=true;document.getElementById('t-start').textContent='일시정지';document.getElementById('td').classList.add('running');document.getElementById('td').classList.remove('done');tI=setInterval(()=>{if(tC){tT--;if(tT<=0){clearInterval(tI);tR=false;tC=false;document.getElementById('td').textContent='완료!';document.getElementById('td').className='timer-display done';document.getElementById('t-start').textContent='시작';document.getElementById('ts').textContent='✓ 완료';if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}tDisp(tT);}else{tS++;tDisp(tS);}},1000);}}
 function setTimerCustom(){
   var m=parseInt((document.getElementById('t-min')||{value:'0'}).value)||0;
@@ -4336,7 +4884,53 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
   </div>
 </div>
 <!-- PIN Screen -->
-<div class="pin-screen" id="pin-screen">
+<!-- ── 로그인 화면 ── -->
+<div id="login-screen">
+  <div class="login-logo">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
+      <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+      <line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+    </svg>
+  </div>
+  <div class="login-title">PT Manager</div>
+  <div class="login-sub">트레이너와 회원을 위한<br>스마트 PT 관리 솔루션</div>
+
+  <!-- 로그인 후 사용자 정보 표시 (초기에는 숨김) -->
+  <div id="login-user-info" class="login-user-info" style="display:none">
+    <img id="login-user-photo" src="" width="36" height="36" style="border-radius:50%;object-fit:cover" onerror="this.style.display='none'">
+    <div>
+      <div id="login-user-name" style="font-size:13px;font-weight:700;color:var(--text)"></div>
+      <div id="login-user-email" style="font-size:11px;color:var(--text3)"></div>
+    </div>
+  </div>
+
+  <!-- 구글 로그인 버튼 -->
+  <button class="google-btn" id="google-login-btn" onclick="loginWithGoogle()">
+    <svg width="20" height="20" viewBox="0 0 48 48">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      <path fill="none" d="M0 0h48v48H0z"/>
+    </svg>
+    Google로 로그인
+  </button>
+
+  <div class="login-divider"><span>또는</span></div>
+
+  <!-- 게스트 (로컬) 버튼 -->
+  <button class="guest-btn" onclick="loginAsGuest()">
+    🔒 게스트로 시작 (로컬 저장)
+  </button>
+
+  <div class="login-notice">
+    구글 로그인 시 데이터가 클라우드에 저장되어<br>
+    여러 기기에서 사용할 수 있습니다.<br>
+    게스트는 이 기기에만 저장됩니다.
+  </div>
+</div>
+
+<div class="pin-screen" id="pin-screen" style="display:none">
   <div class="pin-logo">
     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5">
       <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
@@ -4394,7 +4988,7 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
       </div>
     </div>
     <div style="display:flex;gap:5px">
-      <button onclick="backToTrainer()" style="font-size:11px;padding:5px 9px;border-radius:8px;border:.5px solid var(--brand);background:var(--brand-light);color:var(--brand);cursor:pointer;font-family:inherit">🏋️ 트레이너</button>
+      <button onclick="requestTrainerPin()" style="font-size:11px;padding:5px 9px;border-radius:8px;border:.5px solid var(--brand);background:var(--brand-light);color:var(--brand);cursor:pointer;font-family:inherit">🏋️ 트레이너</button>
       <button onclick="exitMemberMode()" style="font-size:11px;padding:5px 9px;border-radius:8px;border:.5px solid var(--border2);background:var(--surface2);color:var(--text3);cursor:pointer;font-family:inherit">나가기</button>
     </div>
   </div>
@@ -4408,14 +5002,13 @@ if('serviceWorker' in navigator && (location.protocol === 'https:' || location.h
     <!-- AI 식단/상담 -->
     <div id="msec-diet" class="msec" style="padding:14px 14px 0"></div>
     <!-- 개인 운동 -->
-
+    <div id="msec-personal" class="msec" style="padding:14px 14px 0"></div>
   </div>
   <nav class="member-nav">
     <button class="nav-item active" onclick="mTab('info',this)"><span class="nav-icon">📊</span><span class="nav-label">내 정보</span></button>
-    <button class="nav-item" onclick="mTab('workout',this)"><span class="nav-icon">💪</span><span class="nav-label">오늘운동</span></button>
+    <button class="nav-item" onclick="mTab('workout',this)"><span class="nav-icon">💪</span><span class="nav-label">운동기록</span></button>
     <button class="nav-item" onclick="mTab('feedback',this)"><span class="nav-icon">💬</span><span class="nav-label">피드백</span></button>
     <button class="nav-item" onclick="mTab('diet',this)"><span class="nav-icon">🥗</span><span class="nav-label">식단</span></button>
-
   </nav>
 </div>
 
